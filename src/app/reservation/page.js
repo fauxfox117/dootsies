@@ -219,7 +219,7 @@ export default function Reservation() {
           </div>
 
           <Copy type="lines" animateOnScroll={false} delay={1.65}>
-            <p className="mono">( +39 055 398 2417 )</p>
+            <p className="mono">( "YOUR NUMBER" )</p>
           </Copy>
         </div>
       </section>

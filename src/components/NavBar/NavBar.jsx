@@ -13,7 +13,6 @@ const LINKS = [
 ];
 
 const ABOUT_LINK = { label: "about", href: "/about" };
-const CONTACT_LINK = { label: "contact", href: "#" };
 
 function NavBar() {
   const { navigateWithTransition } = useViewTransition();
@@ -38,26 +37,14 @@ function NavBar() {
   );
 
   return (
-    <nav className="nav-bar">
+    <nav className={`nav-bar${isMenuOpen ? " is-menu-open" : ""}`}>
       <div
         className={`nav-bar-menu${isMenuOpen ? " is-open" : ""}`}
         id="mobile-nav-menu"
       >
         <div className="nav-bar-links nav-bar-links-left">
           {renderLink(LINKS[0])}
-          <div className="nav-bar-dropdown">
-            <Link
-              href={ABOUT_LINK.href}
-              className="nav-bar-link"
-              aria-haspopup="true"
-              onClick={(event) => handleClick(event, ABOUT_LINK.href)}
-            >
-              {ABOUT_LINK.label}
-            </Link>
-            <div className="nav-bar-dropdown-menu">
-              {renderLink(CONTACT_LINK)}
-            </div>
-          </div>
+          {renderLink(ABOUT_LINK)}
         </div>
         <div className="nav-bar-links nav-bar-links-right">
           {LINKS.slice(1).map(renderLink)}
@@ -74,7 +61,9 @@ function NavBar() {
       <button
         type="button"
         className={`nav-bar-toggle${isMenuOpen ? " is-open" : ""}`}
-        aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-label={
+          isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+        }
         aria-expanded={isMenuOpen}
         aria-controls="mobile-nav-menu"
         onClick={() => setIsMenuOpen((isOpen) => !isOpen)}

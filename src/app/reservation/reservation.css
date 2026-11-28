@@ -12,6 +12,11 @@
   align-items: center;
   gap: 2.5rem;
   text-align: center;
+  color: var(--base-400);
+}
+
+.reservation-hero p.mono {
+  color: var(--base-600);
 }
 
 .reservation-hero h2 {
@@ -21,6 +26,7 @@
 .reservation-hero .container p.lg {
   max-width: 800px;
   font-weight: 400;
+  color: var(--base-400);
 }
 
 .reservation-btn {

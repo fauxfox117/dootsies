@@ -17,7 +17,7 @@ const CATEGORY_TAGLINES = {
   // Breakfast: "A gentle start, crafted with care",
   Apps: "Plates meant to be passed and savoured together",
   Noodles: "Wood-fired, hand-stretched, classically inspired",
-  Sweets: "From bean to glass, every sip considered",
+  Sweets: "Sweet treats to end on a high note",
   "Ice Cream": "Small indulgences to end on a sweet note",
 };
 

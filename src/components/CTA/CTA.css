@@ -35,6 +35,10 @@
   gap: 6rem;
 }
 
+.cta-details p.mono {
+  color: var(--base-600);
+}
+
 .cta-circle-button {
   display: flex;
   justify-content: center;

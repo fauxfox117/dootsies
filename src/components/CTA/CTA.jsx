@@ -135,8 +135,8 @@ const CTA = () => {
                 start="top 80%"
                 delay={0.3}
               >
-                <p className="mono">LUN–VEN 19:00–23:00</p>
-                <p className="mono">SAB–DOM 18:30–23:30</p>
+                <p className="mono">TUES-THURS 5–9</p>
+                <p className="mono">FRI–SUN 5-10</p>
               </Copy>
             </div>
           </div>

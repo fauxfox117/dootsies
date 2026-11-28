@@ -32,6 +32,11 @@ const FOOTER_LINKS = [
   { label: "Reservations", href: "/reservation" },
 ];
 
+const SOCIAL_LINKS = [
+  { label: "Instagram", href: "", icon: "/Instagram%20Icon.png" },
+  { label: "Facebook", href: "", icon: "/Facebook%20Icon.png" },
+];
+
 const Footer = () => {
   const pathname = usePathname();
   const { navigateWithTransition } = useViewTransition();
@@ -158,6 +163,25 @@ const Footer = () => {
             >
               <h3 id="footer-newsletter-title">Newsletter</h3>
             </Copy>
+            <div className="footer-newsletter">
+              <label htmlFor="footer-newsletter-email">Email address</label>
+              <div className="footer-newsletter-fields">
+                <input
+                  id="footer-newsletter-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  aria-describedby="footer-newsletter-status"
+                />
+                <button type="button" disabled>
+                  Subscribe
+                </button>
+              </div>
+              <p id="footer-newsletter-status">
+                Newsletter signup coming soon. Emails are not saved yet.
+              </p>
+            </div>
           </section>
 
           <nav
@@ -184,8 +208,32 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+            <div className="footer-socials" aria-label="Social media">
+              {SOCIAL_LINKS.map(({ label, href, icon }) =>
+                href ? (
+                  <a
+                    key={label}
+                    className="footer-social-icon"
+                    href={href}
+                    aria-label={label}
+                  >
+                    <Image src={icon} alt="" width={32} height={32} />
+                  </a>
+                ) : (
+                  <button
+                    key={label}
+                    className="footer-social-icon"
+                    type="button"
+                    disabled
+                    aria-label={`${label} link coming soon`}
+                    title={`${label} link coming soon`}
+                  >
+                    <Image src={icon} alt="" width={32} height={32} />
+                  </button>
+                ),
+              )}
+            </div>
           </nav>
-          <button className="footer-social-icon"></button>
         </div>
         <div className="footer-heading">
           <p className="footer-eyebrow">Dootsie&apos;s / Greenville, SC</p>
