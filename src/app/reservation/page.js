@@ -213,6 +213,13 @@ export default function Reservation() {
               plates, and an atmosphere made to linger in.
             </p>
           </Copy>
+          <Copy type="lines" animateOnScroll={false} delay={1.35}>
+            <p className="lg">
+              <br />
+              For larger parties or special requests, please contact us directly
+              through email at reservations@dootsies.com
+            </p>
+          </Copy>
 
           <div className="reservation-hero-button" ref={heroButtonRef}>
             <Button href="/reservation">Reserve Your Evening</Button>

@@ -224,7 +224,6 @@ const Footer = () => {
                     key={label}
                     className="footer-social-icon"
                     type="button"
-                    disabled
                     aria-label={`${label} link coming soon`}
                     title={`${label} link coming soon`}
                   >

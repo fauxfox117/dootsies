@@ -29,6 +29,20 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Cloudflare staging
+
+To deploy the currently checked-out branch to the separate staging Worker:
+
+```bash
+npm run deploy:staging
+```
+
+Wrangler will print the staging `workers.dev` URL. The staging configuration
+does not use the live domain; `npm run deploy` still targets production. Staging
+is publicly accessible and shares the Cloudflare account's usage limits.
+Keep `wrangler.staging.jsonc` in sync with changes to the production config,
+and use separate staging resources if bindings are added.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
