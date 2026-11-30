@@ -226,7 +226,7 @@ export default function Reservation() {
           </div>
 
           <Copy type="lines" animateOnScroll={false} delay={1.65}>
-            <p className="mono">( "YOUR NUMBER" )</p>
+            <p className="mono">( "864-329-4762" )</p>
           </Copy>
         </div>
       </section>
