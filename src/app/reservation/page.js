@@ -230,31 +230,6 @@ export default function Reservation() {
           </Copy>
         </div>
       </section>
-
-      {/* <section className="reservation-info" ref={infoSectionRef}>
-        <div className="container">
-          {INFO_CARDS.map(({ icon: Icon, title, description, items }) => (
-            <div className="info-panel" key={title}>
-              <div className="info-panel-icon">
-                <Icon />
-              </div>
-              <div className="info-card">
-                <Icon className="info-card-icon" />
-                <h5>{title}</h5>
-                <p>{description}</p>
-                <div className="info-card-items">
-                  {items.map((item) => (
-                    <p className="mono" key={item}>
-                      {item}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section> */}
-
       <CTA />
     </>
   );

@@ -14,7 +14,6 @@ import "./menu.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORY_TAGLINES = {
-  // Breakfast: "A gentle start, crafted with care",
   Apps: "Plates meant to be passed and savoured together",
   Noodles: "Wood-fired, hand-stretched, classically inspired",
   Sweets: "Sweet treats to end on a high note",

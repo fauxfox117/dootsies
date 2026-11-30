@@ -5,8 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import Modal from "@/components/Modal/Modal";
-import Button from "@/components/Button/Button";
+
 import { useHiringAnnouncement } from "@/context/HiringAnnouncementContext";
 
 import Preloader, { isInitialLoad } from "@/components/Preloader/Preloader";
@@ -111,58 +110,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* <section className="about" ref={aboutSectionRef}>
-        <div className="about-header">
-          <div className="container">
-            <Copy type="lines">
-              <h3>
-                An environment built on balance and subtlety, where materials,
-                light, and presence create something that feels effortless.
-              </h3>
-            </Copy>
-
-            <div className="section-footer">
-              <Copy type="lines" trigger=".about" start="top 50%" delay={0.5}>
-                <p className="sm">Maison Dining</p>
-              </Copy>
-              <Copy type="lines" trigger=".about" start="top 50%" delay={0.6}>
-                <p className="sm">Fine Setting</p>
-              </Copy>
-            </div>
-          </div>
-        </div>
-
-        <div className="about-imgs">
-          <div className="container">
-            {Array.from({ length: ABOUT_IMAGE_COUNT }, (_, index) => (
-              <div
-                key={index + 1}
-                className="about-img"
-                id={`about-img-${index + 1}`}
-              >
-                <Image
-                  src={`/home/about-${index + 1}.jpg`}
-                  alt=""
-                  fill
-                  sizes="(max-width: 1000px) 25vw, 20vw"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section> */}
-
-      {/* <DiningMenu /> */}
+      
       {/* <Testimonials /> */}
       {/* <CTA /> */}
-      {/* //Landing Page Placeholder for now, will be replaced with the actual
-      landing page content later */}
-      {/* <main className="landing-page" aria-label="Dootsie's landing page">
-        <div className="landing-logo-wrap">
-          <img src="/Dootsies.PNG" alt="Dootsie's" className="landing-logo" />
-          <h3 className="landing-title">Coming Soon</h3>
-        </div>
-      </main> */}
     </>
   );
 }
