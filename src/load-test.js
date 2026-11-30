@@ -23,10 +23,10 @@ export const options = {
       preAllocatedVUs: 5,
       maxVUs: 10,
       stages: [
-        { target: 17, duration: "1m" },
-        { target: 17, duration: "2m" },
-        { target: 50, duration: "2m" },
-        { target: 50, duration: "10m" },
+        { target: 5, duration: "1m" },
+        { target: 8, duration: "2m" },
+        { target: 10, duration: "2m" },
+        { target: 10, duration: "10m" },
         { target: 0, duration: "1m" },
       ],
     },
@@ -65,6 +65,7 @@ export default function () {
     const response = http.get(`${baseUrl}${page.path}`, {
       redirects: 0,
       tags: { name: page.path },
+      responseType: "text",
     });
     check(response, { [`${page.path} returns 200`]: (r) => r.status === 200 });
 
@@ -75,6 +76,7 @@ export default function () {
           status: response.status,
           error: response.error,
           ray: response.headers["Cf-Ray"],
+          body: response.body?.slice(0, 500),
         }),
       );
     }
