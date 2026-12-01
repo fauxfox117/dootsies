@@ -77,6 +77,7 @@ export default function () {
           error: response.error,
           ray: response.headers["Cf-Ray"],
           body: response.body?.slice(0, 500),
+          headers: response.headers,
         }),
       );
     }

@@ -1,104 +1,124 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
-
-import Button from "@/components/Button/Button";
 
 import "./Preloader.css";
 
-const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-
+const COUNTDOWN_ENABLED = false;
+// Noon in Greenville, SC (Eastern Standard Time) on December 16, 2026.
+const LAUNCH_TIME = Date.parse("2026-12-16T12:00:00-05:00");
 const EXIT_ANIMATION_MS = 700;
 
-let isInitialLoad = true;
+function formatCountdown(remainingMs) {
+  const totalSeconds = Math.ceil(remainingMs / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return `${days}d ${String(hours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+}
 
 export default function Preloader({
   title = "Dootsie's",
   duration = 2600,
-  buttonText = "Enter Website",
-  buttonHref = "#",
   onEnter,
-  onAnimationComplete,
 }) {
   const lenis = useLenis();
-  const [isVisible, setIsVisible] = useState(isInitialLoad);
-  const [isScrollLocked, setIsScrollLocked] = useState(isInitialLoad);
+  const [phase, setPhase] = useState("checking");
+  const [remainingMs, setRemainingMs] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [hasFinishedLoading, setHasFinishedLoading] = useState(false);
-  const [isExiting, setIsExiting] = useState(false);
 
-  /* lock/unlock scroll while preloader is active */
   useEffect(() => {
-    if (!isScrollLocked) {
-      if (lenis) lenis.start();
-      document.body.style.overflow = "";
+    const remaining = LAUNCH_TIME - Date.now();
+
+    if (!COUNTDOWN_ENABLED || remaining <= 0) {
+      setPhase("done");
+      onEnter?.();
       return;
     }
 
-    if (lenis) lenis.stop();
+    setRemainingMs(remaining);
+    setPhase("countdown");
+  }, [onEnter]);
+
+  useEffect(() => {
+    if (phase !== "countdown") return;
+
+    const updateCountdown = () => {
+      const remaining = LAUNCH_TIME - Date.now();
+      if (remaining <= 0) {
+        setPhase("loading");
+      } else {
+        setRemainingMs(remaining);
+      }
+    };
+
+    const intervalId = window.setInterval(updateCountdown, 1000);
+    document.addEventListener("visibilitychange", updateCountdown);
+    updateCountdown();
+
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", updateCountdown);
+    };
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== "countdown" && phase !== "loading") return;
+
+    lenis?.stop();
     document.body.style.overflow = "hidden";
 
     return () => {
-      if (lenis) lenis.start();
+      lenis?.start();
       document.body.style.overflow = "";
     };
-  }, [lenis, isScrollLocked]);
+  }, [lenis, phase]);
 
-  /* animate progress from 0 to 100 */
   useEffect(() => {
-    if (!isVisible) return;
+    if (phase !== "loading") return;
 
-    let frameId = null;
+    let frameId;
     const startTime = performance.now();
 
     const tick = (now) => {
-      const elapsed = now - startTime;
-      const ratio = clamp(elapsed / duration, 0, 1);
-      const percent = Math.round(ratio * 100);
-
+      const percent = Math.round(
+        Math.min((now - startTime) / duration, 1) * 100,
+      );
       setProgress(percent);
 
       if (percent >= 100) {
-        setHasFinishedLoading(true);
-        handleEnterClick();
-        return;
+        onEnter?.();
+        setPhase("exiting");
+      } else {
+        frameId = requestAnimationFrame(tick);
       }
-
-      frameId = requestAnimationFrame(tick);
     };
 
     frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [duration, onEnter, phase]);
 
-    return () => {
-      if (frameId) cancelAnimationFrame(frameId);
-    };
-  }, [duration, isVisible]);
+  useEffect(() => {
+    if (phase !== "exiting") return;
 
-  const loadingText = useMemo(() => `Loading... ${progress}%`, [progress]);
+    const timeoutId = window.setTimeout(
+      () => setPhase("done"),
+      EXIT_ANIMATION_MS,
+    );
+    return () => window.clearTimeout(timeoutId);
+  }, [phase]);
 
-  const handleEnterClick = (event) => {
-    if (event) event.preventDefault();
-    if (isExiting) return;
-
-    if (onEnter) onEnter(event);
-
-    setIsExiting(true);
-    setIsScrollLocked(false);
-
-    window.setTimeout(() => {
-      isInitialLoad = false;
-      setIsVisible(false);
-      if (onAnimationComplete) onAnimationComplete();
-    }, EXIT_ANIMATION_MS);
-  };
-
-  if (!isVisible) return null;
+  if (phase === "checking" || phase === "done") return null;
 
   return (
     <section
-      className={`preloader ${isExiting ? "is-exiting" : ""}`}
-      aria-label="Website preloader"
+      className={`preloader ${phase === "exiting" ? "is-exiting" : ""}`}
+      aria-label={
+        phase === "countdown" ? "Website launch countdown" : "Website preloader"
+      }
     >
       <div className="preloader-inner">
         <div className="preloader-title-wrap">
@@ -115,28 +135,13 @@ export default function Preloader({
         </div>
 
         <div className="preloader-action-slot">
-          <p
-            className={`preloader-loading ${hasFinishedLoading ? "is-hidden" : ""} mono`}
-            aria-live="polite"
-          >
-            {loadingText}
+          <p className="preloader-loading mono">
+            {phase === "countdown"
+              ? `Opening in ${formatCountdown(remainingMs)}`
+              : `Loading... ${progress}%`}
           </p>
-
-          <div
-            className={`preloader-button-wrap ${hasFinishedLoading ? "is-visible" : ""}`}
-          >
-            <Button
-              href={buttonHref}
-              onClick={handleEnterClick}
-              className="preloader-enter-button"
-            >
-              {buttonText}
-            </Button>
-          </div>
         </div>
       </div>
     </section>
   );
 }
-
-export { isInitialLoad };

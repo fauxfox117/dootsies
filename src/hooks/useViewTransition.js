@@ -9,8 +9,20 @@ function animatePageTransition() {
   /* outgoing page: fade up and out */
   document.documentElement.animate(
     [
-      { opacity: 1, transform: "translateY(0)" },
-      { opacity: 0.2, transform: "translateY(-35%)" },
+      {
+        opacity: 1,
+        transform: "translateY(0)",
+        maskImage: "linear-gradient(to bottom, black 90%, transparent 100%)",
+        maskSize: "100% 200%",
+        maskPosition: "0% 0%",
+      },
+      {
+        opacity: 0.2,
+        transform: "translateY(-35%)",
+        maskImage: "linear-gradient(to bottom, black 20%, transparent 100%)",
+        maskSize: "100% 200%",
+        maskPosition: "0% 100%",
+      },
     ],
     {
       duration: TRANSITION_DURATION,

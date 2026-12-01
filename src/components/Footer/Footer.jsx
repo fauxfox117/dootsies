@@ -33,7 +33,11 @@ const FOOTER_LINKS = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: "Instagram", href: "", icon: "/Instagram%20Icon.png" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/dootsies.gvl",
+    icon: "/Instagram%20Icon.png",
+  },
   { label: "Facebook", href: "", icon: "/Facebook%20Icon.png" },
 ];
 
