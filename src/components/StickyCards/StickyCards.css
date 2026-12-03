@@ -32,7 +32,7 @@
 }
 
 .sticky-card:nth-child(3n + 3) {
-  background-color: var(--base-500);
+  background-color: var(--base-600);
 }
 
 .sticky-card-img {

@@ -5,6 +5,9 @@ import { defineConfig } from "eslint/config";
 
 export default defineConfig([
   {
+    ignores: [".open-next/**", ".next/**", ".wrangler/**", ".netlify/**"],
+  },
+  {
     files: ["**/*.{js,mjs,cjs,jsx}"],
     plugins: { js },
     extends: ["js/recommended"],
@@ -16,4 +19,17 @@ export default defineConfig([
     },
   },
   pluginReact.configs.flat.recommended,
+  pluginReact.configs.flat["jsx-runtime"],
+  {
+    rules: {
+      // React 19 no longer performs propTypes checks for function components.
+      "react/prop-types": "off",
+    },
+  },
+  {
+    files: ["src/load-test.js"],
+    languageOptions: {
+      globals: { __ENV: "readonly" },
+    },
+  },
 ]);

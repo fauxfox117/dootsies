@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { diningMenu } from "@/components/DiningMenu/diningMenu-data";
 import Copy from "@/components/Copy/Copy";
-import Testimonials from "@/components/Testimonials/Testimonials";
 
 import "./menu.css";
 
@@ -69,7 +68,7 @@ export default function Menu() {
       <section className="menu-hero" aria-labelledby="menu-title">
         <div className="menu-hero-inner">
           <div className="menu-hero-copy">
-            <p className="menu-eyebrow">Dootsie's / Greenville, SC</p>
+            <p className="menu-eyebrow">Dootsie`&apos;`s / Greenville, SC</p>
             <Copy type="words" animateOnScroll={false} delay={0.2}>
               <h1 id="menu-title">A Menu Guided by Taste and Time</h1>
             </Copy>
@@ -174,8 +173,6 @@ export default function Menu() {
           })}
         </div>
       </main>
-
-      <Testimonials />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-// import Marquee from "@/components/Marquee/Marquee";
-// import StickyCards from "@/components/StickyCards/StickyCards";
+import Marquee from "@/components/Marquee/Marquee";
+import StickyCards from "@/components/StickyCards/StickyCards";
 import Chefs from "@/components/Chefs/Chefs";
 import CTA from "@/components/CTA/CTA";
 
@@ -61,9 +61,9 @@ export default function About() {
         />
       </div>
 
-      {/* <Marquee /> */}
-      {/* <StickyCards /> */}
-      <Chefs />
+      <Marquee />
+      <StickyCards />
+      {/* <Chefs /> */}
       <CTA />
     </>
   );

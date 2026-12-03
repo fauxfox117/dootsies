@@ -12,40 +12,46 @@ const MOBILE_BREAKPOINT = 1000;
 
 const CARDS = [
   {
-    title: "The Craft",
+    title: "Joe Cash",
     description:
-      "Guided by quiet precision, each plate is shaped with intention, allowing technique and creativity to meet in a calm balance.",
-    image: "/about/sticky-card-1.jpg",
+      "Chef Joe Cash trained in elite kitchens, including Per Se, Noma, and Major Food Group's Torrisi and The Pool. In 2021 he returned to Greenville and opened Scoundrel, which earned Esquire and James Beard recognition, plus a MICHELIN star in 2025.",
+    image: "/chefs/joe2.jpg",
   },
   {
-    title: "The Beginning",
-    description:
-      "What started as a simple pursuit of honesty in cooking became a space where detail, warmth, and restraint define every moment.",
-    image: "/about/sticky-card-2.jpg",
+    title: "Colin McCormick",
+    description: "Brief bio about Chef Colin McCormick",
+    image: "/chefs/colin.jpg",
   },
   {
-    title: "The Experience",
+    title: "Rob Yates",
     description:
-      "An atmosphere composed of light, texture, and stillness invites every sense to settle in, creating a presence that lingers.",
+      "Robert Yates, a Carlsbad, CA native raised on SoCal surf, skate, and Mexican food, trained in classic French and Spanish technique. He rose to Sous Chef at Scoundrel under Joe Cash and now leads Dootsies as Chef de Cuisine. Off duty, he runs trails, fishes, and smokes BBQ.",
+    image: "/chefs/rob.jpg",
+  },
+  {
+    title: "Tony Keely",
+    description: "Brief bio about Tony",
+    image: "/about/sticky-card-6.jpg",
+  },
+  {
+    title: "Sammy Mancebeo",
+    description: "Brief bio about Sammy Mancebeo",
+    image: "/about/sticky-card-6.jpg",
+  },
+  {
+    title: "Anne",
+    description: "Brief bio about Anne",
+    image: "/about/sticky-card-6.jpg",
+  },
+  {
+    title: "Jess Gomez",
+    description: "Brief bio about Jess Gomez",
     image: "/about/sticky-card-3.jpg",
   },
   {
-    title: "The Flavors",
-    description:
-      "Seasonal ingredients are treated with clarity and respect, forming subtle layers that reveal themselves slowly with each bite.",
+    title: "Angelika Wroolie",
+    description: "Brief bio about Angelika Wroolie",
     image: "/about/sticky-card-4.jpg",
-  },
-  {
-    title: "The Future",
-    description:
-      "With curiosity as its compass, the kitchen continues to evolve, exploring new ideas while honoring the foundations that shaped it.",
-    image: "/about/sticky-card-5.jpg",
-  },
-  {
-    title: "The Legacy",
-    description:
-      "Built one dish at a time, the restaurant's story reflects years of dedication, forming a quiet tradition that endures with grace.",
-    image: "/about/sticky-card-6.jpg",
   },
 ];
 

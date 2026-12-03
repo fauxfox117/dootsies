@@ -1,10 +1,7 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-
-
-import { useHiringAnnouncement } from "@/context/HiringAnnouncementContext";
 
 import Preloader from "@/components/Preloader/Preloader";
 import Copy from "@/components/Copy/Copy";
@@ -12,11 +9,30 @@ import NavBar from "@/components/NavBar/NavBar";
 
 import "./home.css";
 
+const HERO_IMAGES = [
+  "/home/hero.jpg",
+  "/about/sticky-card-6.jpg",
+  "/about/sticky-card-4.jpg",
+  "/about/sticky-card-3.jpg",
+  "/home/image-banner.jpg",
+  "/menu/menu-home.jpg",
+];
+const HERO_SLIDE_INTERVAL_MS = 5000;
+
 export default function Home() {
-  const buttonText = "Careers";
-  const registerText = "Register here";
-  const openHiringAnnouncement = useHiringAnnouncement();
   const [preloaderDelay, setPreloaderDelay] = useState(9999);
+
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const intervalId = window.setInterval(
+      () => setActiveSlide((index) => (index + 1) % HERO_IMAGES.length),
+      HERO_SLIDE_INTERVAL_MS,
+    );
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const handlePreloaderEnter = useCallback(() => {
     setPreloaderDelay(0.2);
@@ -29,7 +45,28 @@ export default function Home() {
 
       <section className="hero">
         <div className="hero-img">
-          <Image src="/home/hero.jpg" alt="" fill sizes="100vw" priority />
+          {HERO_IMAGES.map((src, index) => {
+            const previousSlide =
+              (activeSlide - 1 + HERO_IMAGES.length) % HERO_IMAGES.length;
+            const state =
+              index === activeSlide
+                ? "is-active"
+                : index === previousSlide
+                  ? "is-previous"
+                  : "is-waiting";
+
+            return (
+              <div key={src} className={`hero-slide ${state}`}>
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  priority={index === 0}
+                />
+              </div>
+            );
+          })}
         </div>
 
         <div className="container">
@@ -58,10 +95,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      
-      {/* <Testimonials /> */}
-      {/* <CTA /> */}
     </>
   );
 }

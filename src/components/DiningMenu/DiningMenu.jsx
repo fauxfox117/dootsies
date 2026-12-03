@@ -152,7 +152,7 @@ const DiningMenu = () => {
                 ))}
 
               <div className="dining-preview-footer">
-                <p>Dootsie's</p>
+                <p>Dootsie&apos;s</p>
               </div>
             </div>
           </div>

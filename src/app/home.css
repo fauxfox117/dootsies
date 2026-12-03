@@ -68,6 +68,26 @@
   height: 100%;
 }
 
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+}
+
+.hero-slide.is-active {
+  transform: translateX(0);
+  transition: transform 1s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.hero-slide.is-previous {
+  transform: translateX(-100%);
+  transition: transform 1s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.hero-slide img {
+  object-fit: cover;
+}
+
 .hero .container {
   display: flex;
   justify-content: center;

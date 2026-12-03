@@ -50,8 +50,8 @@ const Marquee = () => {
     <section className="marquee">
       <div className="container">
         <div className="marquee-content">
-          <h1>Since 1984</h1>
-          <h3>Art of Stillness</h3>
+          <h1>Our Team</h1>
+          <h3></h3>
         </div>
 
         <div className="marquee-pill">

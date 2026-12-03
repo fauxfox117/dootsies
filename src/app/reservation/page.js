@@ -4,11 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { HiBolt, HiSparkles, HiMoon } from "react-icons/hi2";
 
 import Copy from "@/components/Copy/Copy";
 import Button from "@/components/Button/Button";
-import CTA from "@/components/CTA/CTA";
 
 import "./reservation.css";
 
@@ -16,39 +14,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const MOBILE_BREAKPOINT = 1000;
 
-// const INFO_CARDS = [
-//   {
-//     icon: HiBolt,
-//     title: "Menu",
-//     description:
-//       "Discover a focused selection of crafted plates, refined pours, and seasonal flavors shaped with quiet intention.",
-//     items: [
-//       "Small Plates",
-//       "Cellar Wines",
-//       "Signature Spirits",
-//       "Chef's Picks",
-//     ],
-//   },
-//   {
-//     icon: HiSparkles,
-//     title: "Hours",
-//     description:
-//       "Our space is prepared for evenings shaped around ease, warmth, and unhurried conversation.",
-//     items: [
-//       "Mon – Tue: 5pm – 12am",
-//       "Wed – Thu: 5pm – 12am",
-//       "Fri – Sat: 4pm – 1am",
-//       "Sunday: 4pm – 11pm",
-//     ],
-//   },
-//   {
-//     icon: HiMoon,
-//     title: "Contact",
-//     description:
-//       "Contact our team for questions or arrangements. We respond with care, clarity, and attention to every visit.",
-//     items: ["Guest Services"],
-//   },
-// ];
+//
 
 export default function Reservation() {
   const heroSectionRef = useRef(null);
@@ -108,89 +74,6 @@ export default function Reservation() {
         infoSection.classList.add("reservation-info-mobile");
         return;
       }
-
-      const panels = gsap.utils.toArray(
-        infoSection.querySelectorAll(".info-panel"),
-      );
-      const cards = gsap.utils.toArray(
-        infoSection.querySelectorAll(".info-card"),
-      );
-
-      /* panels slide up with icon scale-in */
-      ScrollTrigger.create({
-        trigger: infoSection,
-        start: "top bottom",
-        end: "top top",
-        scrub: 1,
-        onUpdate: (self) => {
-          const progress = self.progress;
-
-          panels.forEach((panel, index) => {
-            const staggerDelay = 0.15;
-            const duration = 0.7;
-            const start = index * staggerDelay;
-            const end = start + duration;
-
-            if (progress >= start && progress <= end) {
-              const normalised = (progress - start) / duration;
-              gsap.set(panel, { y: `${125 - normalised * 125}%` });
-
-              const icon = panel.querySelector(".info-panel-icon");
-              const iconThreshold = 0.4;
-              const iconProgress = Math.max(
-                0,
-                (normalised - iconThreshold) / (1 - iconThreshold),
-              );
-              gsap.set(icon, { scale: iconProgress });
-            } else if (progress > end) {
-              gsap.set(panel, { y: "0%" });
-              gsap.set(panel.querySelector(".info-panel-icon"), { scale: 1 });
-            }
-          });
-        },
-      });
-
-      /* cards fan in from right, then scale up */
-      ScrollTrigger.create({
-        trigger: infoSection,
-        start: "top top",
-        end: `+=${window.innerHeight * 3}`,
-        pin: true,
-        scrub: 1,
-        onUpdate: (self) => {
-          const progress = self.progress;
-
-          cards.forEach((card, index) => {
-            const slideStagger = 0.075;
-            const slideDuration = 0.4;
-            const slideStart = index * slideStagger;
-            const slideEnd = slideStart + slideDuration;
-
-            if (progress >= slideStart && progress <= slideEnd) {
-              const normalised = (progress - slideStart) / slideDuration;
-              const initialX = 350 - index * 100;
-              const targetX = -50;
-              const currentX = initialX + normalised * (targetX - initialX);
-              const currentRotation = 20 - normalised * 20;
-              gsap.set(card, { x: `${currentX}%`, rotation: currentRotation });
-            } else if (progress > slideEnd) {
-              gsap.set(card, { x: "-50%", rotation: 0 });
-            }
-
-            const scaleStagger = 0.12;
-            const scaleStart = 0.4 + index * scaleStagger;
-            const scaleEnd = 1;
-
-            if (progress >= scaleStart && progress <= scaleEnd) {
-              const normalised =
-                (progress - scaleStart) / (scaleEnd - scaleStart);
-              gsap.set(card, { scale: 0.75 + normalised * 0.25 });
-            } else if (progress > scaleEnd) {
-              gsap.set(card, { scale: 1 });
-            }
-          });
-        },
-      });
     },
     {
       scope: infoSectionRef,
@@ -222,17 +105,20 @@ export default function Reservation() {
           </Copy>
 
           <div className="reservation-hero-button" ref={heroButtonRef}>
-            <Button href="https://resy.com/cities/greenville-sc/venues/dootsies">
+            <Button
+              href="https://resy.com/cities/greenville-sc/venues/dootsies"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Reserve Your Evening
             </Button>
           </div>
 
           <Copy type="lines" animateOnScroll={false} delay={1.65}>
-            <p className="mono">( "864-329-4762" )</p>
+            <p className="mono">( &quot;864-329-4762&quot; )</p>
           </Copy>
         </div>
       </section>
-      {/* <CTA /> */}
     </>
   );
 }

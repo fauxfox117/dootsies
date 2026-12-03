@@ -13,9 +13,6 @@ const CHEFS = [
   { name: "Rob", image: "/chefs/rob.jpg" },
   { name: "Jeff", image: "/chefs/jeff.jpg" },
   { name: "Tony", image: "/chefs/avatar5.jpg" },
-  // { name: "Colette", image: "/chefs/avatar6.jpg" },
-  // { name: "Olivier", image: "/chefs/avatar7.jpg" },
-  // { name: "Juliette", image: "/chefs/avatar8.jpg" },
 ];
 
 const SplitChars = ({ text, headingRef }) => (
