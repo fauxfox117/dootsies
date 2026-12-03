@@ -135,14 +135,19 @@ const CTA = () => {
                 start="top 80%"
                 delay={0.3}
               >
-                <p className="mono">TUES-THURS 5–9</p>
-                <p className="mono">FRI–SUN 5-10</p>
+                <p className="mono">TUES-THURS 4–9</p>
+                <p className="mono">FRI–SUN 4–10</p>
               </Copy>
             </div>
           </div>
 
           <div className="cta-circle-button" ref={circleButtonRef}>
-            <a href="#" className="cta-button">
+            <a
+              href="https://resy.com/cities/greenville-sc/venues/dootsies"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-button"
+            >
               <svg
                 className="cta-button-svg"
                 xmlns="http://www.w3.org/2000/svg"

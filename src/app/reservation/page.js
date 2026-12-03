@@ -16,39 +16,39 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const MOBILE_BREAKPOINT = 1000;
 
-const INFO_CARDS = [
-  {
-    icon: HiBolt,
-    title: "Menu",
-    description:
-      "Discover a focused selection of crafted plates, refined pours, and seasonal flavors shaped with quiet intention.",
-    items: [
-      "Small Plates",
-      "Cellar Wines",
-      "Signature Spirits",
-      "Chef's Picks",
-    ],
-  },
-  {
-    icon: HiSparkles,
-    title: "Hours",
-    description:
-      "Our space is prepared for evenings shaped around ease, warmth, and unhurried conversation.",
-    items: [
-      "Mon – Tue: 5pm – 12am",
-      "Wed – Thu: 5pm – 12am",
-      "Fri – Sat: 4pm – 1am",
-      "Sunday: 4pm – 11pm",
-    ],
-  },
-  {
-    icon: HiMoon,
-    title: "Contact",
-    description:
-      "Contact our team for questions or arrangements. We respond with care, clarity, and attention to every visit.",
-    items: ["Guest Services"],
-  },
-];
+// const INFO_CARDS = [
+//   {
+//     icon: HiBolt,
+//     title: "Menu",
+//     description:
+//       "Discover a focused selection of crafted plates, refined pours, and seasonal flavors shaped with quiet intention.",
+//     items: [
+//       "Small Plates",
+//       "Cellar Wines",
+//       "Signature Spirits",
+//       "Chef's Picks",
+//     ],
+//   },
+//   {
+//     icon: HiSparkles,
+//     title: "Hours",
+//     description:
+//       "Our space is prepared for evenings shaped around ease, warmth, and unhurried conversation.",
+//     items: [
+//       "Mon – Tue: 5pm – 12am",
+//       "Wed – Thu: 5pm – 12am",
+//       "Fri – Sat: 4pm – 1am",
+//       "Sunday: 4pm – 11pm",
+//     ],
+//   },
+//   {
+//     icon: HiMoon,
+//     title: "Contact",
+//     description:
+//       "Contact our team for questions or arrangements. We respond with care, clarity, and attention to every visit.",
+//     items: ["Guest Services"],
+//   },
+// ];
 
 export default function Reservation() {
   const heroSectionRef = useRef(null);
@@ -222,7 +222,9 @@ export default function Reservation() {
           </Copy>
 
           <div className="reservation-hero-button" ref={heroButtonRef}>
-            <Button href="/reservation">Reserve Your Evening</Button>
+            <Button href="https://resy.com/cities/greenville-sc/venues/dootsies">
+              Reserve Your Evening
+            </Button>
           </div>
 
           <Copy type="lines" animateOnScroll={false} delay={1.65}>
@@ -230,7 +232,7 @@ export default function Reservation() {
           </Copy>
         </div>
       </section>
-      <CTA />
+      {/* <CTA /> */}
     </>
   );
 }

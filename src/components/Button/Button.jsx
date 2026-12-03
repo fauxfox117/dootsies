@@ -10,7 +10,7 @@ import "./Button.css";
 const MOBILE_BREAKPOINT = 1000;
 
 const Button = forwardRef(
-  ({ href = "#", children, className = "", onClick }, ref) => {
+  ({ href = "#", children, className = "", onClick, target, rel }, ref) => {
     const buttonRef = useRef(null);
     const hoverTimelineRef = useRef(null);
     const { navigateWithTransition } = useViewTransition();
@@ -135,7 +135,7 @@ const Button = forwardRef(
     const handleClick = (e) => {
       if (onClick) onClick(e);
       if (e.defaultPrevented) return;
-      if (href && href !== "#" && href.startsWith("/")) {
+      if (target !== "_blank" && href && href !== "#" && href.startsWith("/")) {
         e.preventDefault();
         navigateWithTransition(href);
       }
@@ -144,6 +144,8 @@ const Button = forwardRef(
     return (
       <a
         href={href}
+        target={target}
+        rel={rel}
         className={`slide-button ${className}`}
         ref={mergeRefs}
         onClick={handleClick}
