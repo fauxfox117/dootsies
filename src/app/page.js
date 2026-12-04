@@ -10,12 +10,11 @@ import NavBar from "@/components/NavBar/NavBar";
 import "./home.css";
 
 const HERO_IMAGES = [
-  "/home/hero.jpg",
-  "/about/sticky-card-6.jpg",
-  "/about/sticky-card-4.jpg",
-  "/about/sticky-card-3.jpg",
-  "/home/image-banner.jpg",
-  "/menu/menu-home.jpg",
+  "/home/home-1.jpg",
+  "/home/home-2.jpg",
+  "/home/home-3.jpg",
+  "/home/home-4.jpg",
+  "/home/home-5.jpg",
 ];
 const HERO_SLIDE_INTERVAL_MS = 5000;
 
@@ -61,7 +60,7 @@ export default function Home() {
                   src={src}
                   alt=""
                   fill
-                  sizes="100vw"
+                  sizes="max(100vw, 150vh)"
                   priority={index === 0}
                 />
               </div>
@@ -90,7 +89,7 @@ export default function Home() {
               animateOnScroll={false}
               delay={preloaderDelay + 0.25}
             >
-              <p className="sm">Greenville, SC</p>
+              <p className="sm">A taste of Italy in West Greenville</p>
             </Copy>
           </div>
         </div>

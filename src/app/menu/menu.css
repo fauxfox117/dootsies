@@ -75,7 +75,7 @@
 
 .menu-category-nav a {
   flex: 0 0 auto;
-  font-family: "Special Elite", sans-serif;
+  font-family: var(--font-special-elite), cursive;
   font-size: 0.95rem;
   text-transform: uppercase;
   color: var(--base-400);

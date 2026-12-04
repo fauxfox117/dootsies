@@ -148,7 +148,7 @@
 }
 
 .footer-top h3 {
-  font-family: "Special Elite", sans-serif;
+  font-family: var(--font-special-elite), cursive;
   font-size: 1rem;
   font-weight: 400;
   text-transform: uppercase;

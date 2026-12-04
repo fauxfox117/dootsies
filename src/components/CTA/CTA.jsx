@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -123,8 +124,8 @@ const CTA = () => {
                 start="top 80%"
                 delay={0.3}
               >
-                <p className="mono">West End</p>
-                <p className="mono">Greenville, SC</p>
+                <p className="mono">A taste of Italy</p>
+                <p className="mono">in the West End</p>
               </Copy>
             </div>
             <div className="cta-hours">
@@ -175,7 +176,12 @@ const CTA = () => {
         </div>
 
         <div className="cta-image">
-          <img src="/cta/cta-img.jpg" alt="Restaurant interior" />
+          <Image
+            src="/cta/cta-img.jpg"
+            alt="Restaurant interior"
+            fill
+            sizes="(max-width: 1000px) 100vw, 45vw"
+          />
         </div>
       </div>
     </section>

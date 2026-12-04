@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -31,27 +32,17 @@ const CARDS = [
   {
     title: "Tony Keely",
     description: "Brief bio about Tony",
-    image: "/about/sticky-card-6.jpg",
-  },
-  {
-    title: "Sammy Mancebeo",
-    description: "Brief bio about Sammy Mancebeo",
-    image: "/about/sticky-card-6.jpg",
-  },
-  {
-    title: "Anne",
-    description: "Brief bio about Anne",
-    image: "/about/sticky-card-6.jpg",
+    image: "/chefs/tony.jpg",
   },
   {
     title: "Jess Gomez",
     description: "Brief bio about Jess Gomez",
-    image: "/about/sticky-card-3.jpg",
+    image: "/assets/jess.jpg",
   },
   {
     title: "Angelika Wroolie",
     description: "Brief bio about Angelika Wroolie",
-    image: "/about/sticky-card-4.jpg",
+    image: "/assets/gel.jpg",
   },
 ];
 
@@ -134,7 +125,12 @@ const StickyCards = () => {
       {CARDS.map((card, index) => (
         <div className="sticky-card" key={index}>
           <div className="sticky-card-img">
-            <img src={card.image} alt={card.title} />
+            <Image
+              src={card.image}
+              alt={card.title}
+              fill
+              sizes="(max-width: 1000px) 60vw, 30vw"
+            />
           </div>
           <h3>{card.title}</h3>
           <p>{card.description}</p>

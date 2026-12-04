@@ -77,7 +77,7 @@ const DiningMenu = () => {
   return (
     <section className="dining-menu" ref={sectionRef}>
       <div className="dining-menu-bg">
-        <img src="/dining-menu/dining-menu.jpg" alt="" />
+        <img src="/dining-menu/dining-menu-1.jpg" alt="" />
       </div>
 
       <div className="container">

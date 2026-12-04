@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import Marquee from "@/components/Marquee/Marquee";
 import StickyCards from "@/components/StickyCards/StickyCards";
-import Chefs from "@/components/Chefs/Chefs";
+// import Chefs from "@/components/Chefs/Chefs";
 import CTA from "@/components/CTA/CTA";
 
 import "./about.css";
@@ -44,7 +44,7 @@ export default function About() {
         </div>
         <div className="about-story-image">
           <Image
-            src="/about/sticky-card-1.jpg"
+            src="/about/about-1.jpg"
             alt="A table set with food and drinks"
             fill
             sizes="(max-width: 800px) 100vw, 45vw"
@@ -54,10 +54,10 @@ export default function About() {
 
       <div className="about-feature-image">
         <Image
-          src="/about/sticky-card-6.jpg"
+          src="/about/about-2.jpg"
           alt="Guests gathered in a dining room"
           fill
-          sizes="100vw"
+          sizes="(max-width: 800px) 100vw, 45vw"
         />
       </div>
 

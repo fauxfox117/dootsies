@@ -18,11 +18,11 @@ gsap.registerPlugin(ScrollTrigger);
 const MOBILE_BREAKPOINT = 1000;
 
 const POSTCARDS = [
-  { image: "/footer/footer-img-1.jpg", rotation: -8, x: "-25%" },
+  { image: "/footer/footer-img-1.jpg", rotation: -8, x: "-35%" },
   { image: "/footer/footer-img-2.jpg", rotation: 6, x: "20%" },
   { image: "/footer/footer-img-3.jpg", rotation: -4, x: "-15%" },
-  { image: "/footer/footer-img-4.jpg", rotation: 10, x: "25%" },
-  { image: "/footer/footer-img-5.jpg", rotation: -12, x: "-10%" },
+  { image: "/footer/footer-img-4.jpg", rotation: 10, x: "35%" },
+  { image: "/footer/footer-img-5.jpg", rotation: -12, x: "-40%" },
 ];
 
 const FOOTER_LINKS = [
@@ -73,7 +73,7 @@ const Footer = () => {
 
     const scrollTrigger = ScrollTrigger.create({
       trigger: heading,
-      start: "top 50%",
+      start: "top bottom",
       once: true,
       onEnter: () => {
         gsap.to(buttonContainer, {
@@ -106,7 +106,7 @@ const Footer = () => {
         card,
         { yPercent: 250, xPercent: 0, rotation: 0 },
         {
-          yPercent: 55,
+          yPercent: 15,
           xPercent: parseFloat(cardData.x),
           rotation: cardData.rotation,
           duration: 0.8,
@@ -239,7 +239,9 @@ const Footer = () => {
           </nav>
         </div>
         <div className="footer-heading">
-          <p className="footer-eyebrow">Dootsie&apos;s / Greenville, SC</p>
+          <p className="footer-eyebrow">
+            Dootsie&apos;s / A taste of Italy in the West End
+          </p>
           <Copy key={`heading-${pathname}`} type="lines" animateOnScroll>
             <h2>We Look Forward To Your Visit</h2>
           </Copy>

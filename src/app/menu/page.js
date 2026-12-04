@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORY_TAGLINES = {
   Apps: "Plates meant to be passed and savoured together",
-  Noodles: "Wood-fired, hand-stretched, classically inspired",
+  Noodles: "Hand-made, hand-stretched, classically inspired",
   Sweets: "Sweet treats to end on a high note",
   "Ice Cream": "Small indulgences to end on a sweet note",
 };
@@ -68,7 +68,7 @@ export default function Menu() {
       <section className="menu-hero" aria-labelledby="menu-title">
         <div className="menu-hero-inner">
           <div className="menu-hero-copy">
-            <p className="menu-eyebrow">Dootsie`&apos;`s / Greenville, SC</p>
+            <p className="menu-eyebrow">Dootsie&apos;s / Greenville, SC</p>
             <Copy type="words" animateOnScroll={false} delay={0.2}>
               <h1 id="menu-title">A Menu Guided by Taste and Time</h1>
             </Copy>
@@ -79,7 +79,7 @@ export default function Menu() {
 
           <div className="menu-hero-image">
             <Image
-              src="/menu/menu-carte.jpg"
+              src="/dining-menu/dining-menu-1.jpg"
               alt="A plated dish from the Dootsie's menu"
               fill
               priority

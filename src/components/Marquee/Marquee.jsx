@@ -5,7 +5,7 @@ import gsap from "gsap";
 
 import "./Marquee.css";
 
-const MARQUEE_TEXT = "Enduring Taste";
+const MARQUEE_TEXT = "Good taste runs in the Family";
 const MARQUEE_REPEAT_COUNT = 12;
 
 const Marquee = () => {

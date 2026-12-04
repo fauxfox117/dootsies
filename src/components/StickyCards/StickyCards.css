@@ -36,6 +36,7 @@
 }
 
 .sticky-card-img {
+  position: relative;
   width: 30%;
   margin-bottom: 1.5rem;
   overflow: hidden;

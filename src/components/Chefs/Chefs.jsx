@@ -196,7 +196,12 @@ const Chefs = () => {
             key={index}
             ref={(el) => (avatarRefs.current[index] = el)}
           >
-            <img src={chef.image} alt={chef.name} />
+            <img
+              src={chef.image}
+              alt={chef.name}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         ))}
       </div>

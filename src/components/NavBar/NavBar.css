@@ -61,7 +61,7 @@
 }
 
 .nav-link {
-  font-family: "Special Elite";
+  font-family: var(--font-special-elite), cursive;
   margin-right: 1rem;
   cursor: pointer;
 }
@@ -75,7 +75,7 @@
 }
 
 .nav-bar-link {
-  font-family: "Special Elite";
+  font-family: var(--font-special-elite), cursive;
   margin-right: 1rem;
   color: var(--base-200);
   text-decoration: none;
@@ -122,6 +122,7 @@
   .nav-bar-links {
     flex-direction: column;
     gap: 1rem;
+    margin-top: 15px;
   }
 
   .nav-bar-link {

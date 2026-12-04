@@ -1,4 +1,4 @@
-import { Host_Grotesk, DM_Mono } from "next/font/google";
+import { Host_Grotesk, DM_Mono, Special_Elite } from "next/font/google";
 import Script from "next/script";
 
 import ClientLayout from "@/client-layout";
@@ -16,15 +16,24 @@ const dmMono = DM_Mono({
   variable: "--font-dm-mono",
 });
 
+const specialElite = Special_Elite({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-special-elite",
+});
+
 export const metadata = {
   title: "Dootsie's | Greenville, SC ",
   description: "Dootsie's",
+  icons: { icon: "/favicon.png" },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${hostGrotesk.variable} ${dmMono.variable}`}>
+      <body
+        className={`${hostGrotesk.variable} ${dmMono.variable} ${specialElite.variable}`}
+      >
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-MZGEKKV2ZJ"
