@@ -52,7 +52,7 @@ pyroscope.instrumentHTTP();
 
 export default function () {
   const pages = [
-    { path: "/", images: ["/Dootsies.PNG", "/home/hero.jpg"] },
+    { path: "/", images: ["/Dootsies.png", "/home/hero.jpg"] },
     { path: "/menu", images: ["/menu/menu-carte.jpg"] },
     {
       path: "/about",

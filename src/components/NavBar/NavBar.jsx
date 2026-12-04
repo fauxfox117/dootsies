@@ -55,7 +55,7 @@ function NavBar() {
         aria-label="Dootsie's home"
         onClick={(event) => handleClick(event, "/")}
       >
-        <img src="/Dootsies.PNG" alt="Dootsie's" />
+        <img src="/Dootsies.png" alt="Dootsie's" />
       </Link>
       <button
         type="button"
