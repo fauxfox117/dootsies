@@ -13,15 +13,28 @@ const HERO_IMAGES = [
   "/home/home-1.jpg",
   "/home/home-2.jpg",
   "/home/home-3.jpg",
-  "/home/home-4.jpg",
   "/home/home-5.jpg",
 ];
 const HERO_SLIDE_INTERVAL_MS = 5000;
 
+const COUNTDOWN_ENABLED = true;
+// Noon in Greenville, SC (Eastern Standard Time) on December 16, 2026.
+const LAUNCH_TIME = Date.parse("2026-12-16T12:00:00-05:00");
+
+function formatCountdown(remainingMs) {
+  const totalSeconds = Math.ceil(remainingMs / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return `${days}d ${String(hours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+}
 export default function Home() {
   const [preloaderDelay, setPreloaderDelay] = useState(9999);
 
   const [activeSlide, setActiveSlide] = useState(0);
+  const [countdown, setCountdown] = useState(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -31,6 +44,17 @@ export default function Home() {
       HERO_SLIDE_INTERVAL_MS,
     );
     return () => window.clearInterval(intervalId);
+  }, []);
+
+  useEffect(() => {
+    const update = () => setCountdown(Math.max(0, LAUNCH_TIME - Date.now()));
+    update();
+    const interval = window.setInterval(update, 1000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", update);
+    };
   }, []);
 
   const handlePreloaderEnter = useCallback(() => {
@@ -69,19 +93,26 @@ export default function Home() {
         </div>
 
         <div className="container">
-          <Image
-            src="/Dootsies.png"
-            alt="Dootsie's"
-            className="hero-logo"
-            width={2733}
-            height={1108}
-            priority
-            style={{
-              opacity: 0,
-              animation: `heroLogoFadeIn 0.9s ease forwards`,
-              animationDelay: `${preloaderDelay}s`,
-            }}
-          />
+          <div className="hero-logo-wrap">
+            <Image
+              src="/Dootsies.png"
+              alt="Dootsie's"
+              className="hero-logo"
+              width={2733}
+              height={1108}
+              priority
+              style={{
+                opacity: 0,
+                animation: `heroLogoFadeIn 0.9s ease forwards`,
+                animationDelay: `${preloaderDelay}s`,
+              }}
+            />
+            {COUNTDOWN_ENABLED && countdown > 0 && (
+              <p className="hero-countdown mono">
+                Opening in {formatCountdown(countdown)}
+              </p>
+            )}
+          </div>
 
           <div className="section-footer">
             <Copy

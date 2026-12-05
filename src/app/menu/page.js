@@ -70,11 +70,8 @@ export default function Menu() {
           <div className="menu-hero-copy">
             <p className="menu-eyebrow">Dootsie&apos;s / Greenville, SC</p>
             <Copy type="words" animateOnScroll={false} delay={0.2}>
-              <h1 id="menu-title">A Menu Guided by Taste and Time</h1>
+              <h1 id="menu-title">Good taste runs in the family</h1>
             </Copy>
-            <p className="menu-hero-note">
-              Start with something to share. Stay for one more course.
-            </p>
           </div>
 
           <div className="menu-hero-image">

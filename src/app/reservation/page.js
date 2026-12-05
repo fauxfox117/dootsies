@@ -87,7 +87,7 @@ export default function Reservation() {
       <section className="reservation-hero" ref={heroSectionRef}>
         <div className="container">
           <Copy type="words" animateOnScroll={false} delay={0.85}>
-            <h2>Set the Evening in Motion</h2>
+            <h2>Get your sweet cheeks over here</h2>
           </Copy>
 
           <Copy type="lines" animateOnScroll={false} delay={1.35}>
@@ -115,7 +115,7 @@ export default function Reservation() {
           </div>
 
           <Copy type="lines" animateOnScroll={false} delay={1.65}>
-            <p className="mono">( &quot;864-329-4762&quot; )</p>
+            <p className="mono"> &quot;864-329-4762&quot; </p>
           </Copy>
         </div>
       </section>

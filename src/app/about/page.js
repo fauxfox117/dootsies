@@ -1,69 +1,112 @@
 import Image from "next/image";
 
 import Marquee from "@/components/Marquee/Marquee";
-import StickyCards from "@/components/StickyCards/StickyCards";
-// import Chefs from "@/components/Chefs/Chefs";
 import CTA from "@/components/CTA/CTA";
 
 import "./about.css";
 
+const TEAM = {
+  joe: {
+    name: "Joe Cash",
+    // bio: "Chef Joe Cash trained in elite kitchens, including Per Se, Noma, and Major Food Group's Torrisi and The Pool. In 2021 he returned to Greenville and opened Scoundrel, which earned Esquire and James Beard recognition, plus a MICHELIN star in 2025.",
+    image: "/chefs/joe2.jpg",
+  },
+  colin: {
+    name: "Colin McCormick",
+    //  bio: "Brief bio about Chef Colin McCormick",
+    image: "/chefs/colin.jpg",
+  },
+  rob: {
+    name: "Rob Yates",
+    // bio: "Robert Yates, a Carlsbad, CA native raised on SoCal surf, skate, and Mexican food, trained in classic French and Spanish technique. He rose to Sous Chef at Scoundrel under Joe Cash and now leads Dootsies as Chef de Cuisine. Off duty, he runs trails, fishes, and smokes BBQ.",
+    image: "/chefs/rob.jpg",
+  },
+  tony: {
+    name: "Tony Keely",
+    // bio: "Brief bio about Tony",
+    image: "/chefs/tony.jpg",
+  },
+  jess: {
+    name: "Jess Gomez",
+    // bio: "Brief bio about Jess Gomez",
+    image: "/assets/jess.jpg",
+  },
+  gel: {
+    name: "Angelika Wroolie",
+    // bio: "Brief bio about Angelika Wroolie",
+    image: "/assets/gel.jpg",
+  },
+  adam: {
+    name: "Adam Reitz",
+    // bio: "Brief bio about Adam Reitz",
+    image: "/assets/adam.jpg",
+  },
+};
+
+const CHEFS = [TEAM.colin, TEAM.rob, TEAM.tony];
+const FRONT_OF_HOUSE = [TEAM.gel, TEAM.jess];
+
+function Member({ member }) {
+  return (
+    <li className="about-team-member">
+      <div className="about-team-photo">
+        <Image
+          src={member.image}
+          alt={member.name}
+          fill
+          sizes="(max-width: 800px) 30vw, 300px"
+        />
+      </div>
+      <h3>{member.name}</h3>
+      {member.bio && <p>{member.bio}</p>}
+    </li>
+  );
+}
+
 export default function About() {
   return (
     <>
-      <section className="about-hero">
-        <div className="about-intro">
-          <p className="mono">Dootsie&apos;s Story</p>
-          <h1>Defined by balance and restraint</h1>
-        </div>
-        <div className="about-hero-image">
-          <Image
-            src="/about/sticky-card-3.jpg"
-            alt="A team working in the kitchen"
-            fill
-            sizes="100vw"
-            priority
-          />
-        </div>
-      </section>
-
-      <section className="about-story">
-        <div className="about-story-content">
-          <p className="mono">Our approach</p>
-          <h2>Considered in every detail</h2>
-          <div className="about-story-copy">
-            <p>
-              Dootsie&apos;s is an exercise in quiet composition, where space,
-              light, and material come together with deliberate restraint.
-            </p>
-            <p>
-              In the same spirit, the menu follows a measured approach, guided
-              by balance, clarity, and precision. Each element is considered,
-              each plate composed to feel complete yet effortless.
-            </p>
-          </div>
-        </div>
-        <div className="about-story-image">
-          <Image
-            src="/about/about-1.jpg"
-            alt="A table set with food and drinks"
-            fill
-            sizes="(max-width: 800px) 100vw, 45vw"
-          />
-        </div>
-      </section>
-
       <div className="about-feature-image">
         <Image
-          src="/about/about-2.jpg"
+          src="/about/about-3.jpg"
           alt="Guests gathered in a dining room"
           fill
-          sizes="(max-width: 800px) 100vw, 45vw"
+          sizes="100vw"
+          style={{ objectPosition: "50% 75%" }}
+          priority
         />
       </div>
 
       <Marquee />
-      <StickyCards />
-      {/* <Chefs /> */}
+
+      <section className="about-team" aria-labelledby="team-title">
+        <div className="about-team-header">
+          {/* <p className="mono">The people</p>
+          <h2 id="team-title">Our Team</h2> */}
+        </div>
+
+        <ul className="about-team-lead">
+          <Member member={TEAM.joe} />
+        </ul>
+
+        <div className="about-team-groups">
+          <div className="about-team-group">
+            <ul>
+              {CHEFS.map((member) => (
+                <Member member={member} key={member.name} />
+              ))}
+            </ul>
+          </div>
+          <div className="about-team-group">
+            <ul>
+              {FRONT_OF_HOUSE.map((member) => (
+                <Member member={member} key={member.name} />
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <CTA />
     </>
   );

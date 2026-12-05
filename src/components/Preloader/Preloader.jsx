@@ -6,8 +6,8 @@ import { useLenis } from "lenis/react";
 import "./Preloader.css";
 
 const COUNTDOWN_ENABLED = false;
-// Noon in Greenville, SC (Eastern Standard Time) on December 10, 2026.
-const LAUNCH_TIME = Date.parse("2026-12-10T12:00:00-05:00");
+// Noon in Greenville, SC (Eastern Standard Time) on December 16, 2026.
+const LAUNCH_TIME = Date.parse("2026-12-16T12:00:00-05:00");
 const EXIT_ANIMATION_MS = 700;
 
 function formatCountdown(remainingMs) {

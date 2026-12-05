@@ -109,10 +109,7 @@ const CTA = () => {
           </Copy>
 
           <Copy type="lines" animateOnScroll trigger=".cta" start="top 80%">
-            <h5>
-              Settle into a space where the pace softens and each course arrives
-              with quiet intention.
-            </h5>
+            <h5>Get your sweet cheeks over here</h5>
           </Copy>
 
           <div className="cta-details">
@@ -125,7 +122,7 @@ const CTA = () => {
                 delay={0.3}
               >
                 <p className="mono">A taste of Italy</p>
-                <p className="mono">in the West End</p>
+                <p className="mono">in West Greenville</p>
               </Copy>
             </div>
             <div className="cta-hours">

@@ -240,7 +240,7 @@ const Footer = () => {
         </div>
         <div className="footer-heading">
           <p className="footer-eyebrow">
-            Dootsie&apos;s / A taste of Italy in the West End
+            Dootsie&apos;s / A taste of Italy in West Greenville
           </p>
           <Copy key={`heading-${pathname}`} type="lines" animateOnScroll>
             <h2>We Look Forward To Your Visit</h2>

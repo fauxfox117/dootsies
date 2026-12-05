@@ -95,6 +95,13 @@
   text-align: center;
 }
 
+.hero-logo-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 .hero-logo {
   width: var(--brand-logo-width);
   max-width: 100%;
@@ -266,4 +273,14 @@
     margin-top: -1rem;
     font-size: 15px;
   }
+}
+
+p.hero-countdown {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--base-700);
+  text-shadow: 0 1px 5px #000;
+  white-space: nowrap;
 }
