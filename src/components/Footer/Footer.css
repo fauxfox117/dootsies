@@ -24,7 +24,7 @@
 
 .footer-heading {
   position: relative;
-  z-index: 1;
+  z-index: 100;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,6 +40,7 @@
   font-weight: 500;
   text-transform: uppercase;
   color: var(--base-100);
+  z-index: 100;
 }
 
 .footer-heading h2 {
@@ -51,14 +52,14 @@
 
 .footer-button-container {
   position: relative;
-  z-index: 3;
+  z-index: 100;
   pointer-events: all;
 }
 
 .footer-postcards {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 99;
   display: flex;
   justify-content: center;
   align-items: center;
