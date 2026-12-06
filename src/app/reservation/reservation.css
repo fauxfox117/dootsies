@@ -31,6 +31,10 @@
   color: var(--base-400);
 }
 
+.reservation-hero-button {
+  z-index: 99;
+}
+
 .reservation-btn {
   display: inline-flex;
   justify-content: center;
