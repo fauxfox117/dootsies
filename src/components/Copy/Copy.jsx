@@ -92,6 +92,14 @@ export default function Copy({
               : { linesClass: "line", lineThreshold: 0.1 }),
           });
 
+          if (element.matches("p, span, div")) {
+            const accessibleText = document.createElement("span");
+            accessibleText.className = "copy-sr-only";
+            accessibleText.textContent = element.getAttribute("aria-label");
+            element.removeAttribute("aria-label");
+            element.appendChild(accessibleText);
+          }
+
           splitInstanceRefs.current.push(split);
 
           const units = isWordSplit ? split.words : split.lines;
