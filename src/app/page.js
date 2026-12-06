@@ -147,6 +147,7 @@ export default function Home() {
               width={2733}
               height={1108}
               priority
+              sizes="(max-width: 768px) 150vw, (max-width: 1412px) 85vw, 1200px"
               style={{
                 opacity: 0,
                 animation: `heroLogoFadeIn 0.9s ease forwards`,
