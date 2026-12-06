@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useViewTransition } from "@/hooks/useViewTransition";
 import "./NavBar.css";
@@ -55,7 +56,15 @@ function NavBar() {
         aria-label="Dootsie's home"
         onClick={(event) => handleClick(event, "/")}
       >
-        <img src="/Dootsies.png" alt="Dootsie's" />
+        <Image
+          src="/Dootsies.png"
+          alt="Dootsie's"
+          width={2733}
+          height={1108}
+          sizes="(max-width: 800px) 160px, (max-width: 1600px) 20vw, 320px"
+          loading="eager"
+          fetchPriority="high"
+        />
       </Link>
       <button
         type="button"

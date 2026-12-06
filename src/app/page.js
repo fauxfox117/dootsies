@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 import Preloader from "@/components/Preloader/Preloader";
@@ -16,6 +16,7 @@ const HERO_IMAGES = [
   "/home/home-5.jpg",
 ];
 const HERO_SLIDE_INTERVAL_MS = 5000;
+const HERO_PRELOAD_DELAY_MS = 2500;
 
 const COUNTDOWN_ENABLED = true;
 // Noon in Greenville, SC (Eastern Standard Time) on December 16, 2026.
@@ -33,18 +34,48 @@ function formatCountdown(remainingMs) {
 export default function Home() {
   const [preloaderDelay, setPreloaderDelay] = useState(9999);
 
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [{ activeSlide, previousSlide }, setSlide] = useState({
+    activeSlide: 0,
+    previousSlide: HERO_IMAGES.length - 1,
+  });
+  const [preparedSlides, setPreparedSlides] = useState([0]);
+  const loadedSlides = useRef(new Set());
+  const failedSlides = useRef(new Set());
   const [countdown, setCountdown] = useState(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const intervalId = window.setInterval(
-      () => setActiveSlide((index) => (index + 1) % HERO_IMAGES.length),
-      HERO_SLIDE_INTERVAL_MS,
-    );
+    const intervalId = window.setInterval(() => {
+      setSlide((slide) => {
+        let nextSlide = (slide.activeSlide + 1) % HERO_IMAGES.length;
+        while (
+          nextSlide !== slide.activeSlide &&
+          failedSlides.current.has(nextSlide)
+        ) {
+          nextSlide = (nextSlide + 1) % HERO_IMAGES.length;
+        }
+        return nextSlide !== slide.activeSlide &&
+          loadedSlides.current.has(nextSlide)
+          ? { activeSlide: nextSlide, previousSlide: slide.activeSlide }
+          : slide;
+      });
+    }, HERO_SLIDE_INTERVAL_MS);
     return () => window.clearInterval(intervalId);
   }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+
+    const timeoutId = window.setTimeout(() => {
+      const nextSlide = (activeSlide + 1) % HERO_IMAGES.length;
+      setPreparedSlides((slides) =>
+        slides.includes(nextSlide) ? slides : [...slides, nextSlide],
+      );
+    }, HERO_PRELOAD_DELAY_MS);
+    return () => window.clearTimeout(timeoutId);
+  }, [activeSlide]);
 
   useEffect(() => {
     const update = () => setCountdown(Math.max(0, LAUNCH_TIME - Date.now()));
@@ -69,8 +100,6 @@ export default function Home() {
       <section className="hero">
         <div className="hero-img">
           {HERO_IMAGES.map((src, index) => {
-            const previousSlide =
-              (activeSlide - 1 + HERO_IMAGES.length) % HERO_IMAGES.length;
             const state =
               index === activeSlide
                 ? "is-active"
@@ -80,13 +109,30 @@ export default function Home() {
 
             return (
               <div key={src} className={`hero-slide ${state}`}>
-                <Image
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="max(100vw, 150vh)"
-                  priority={index === 0}
-                />
+                {preparedSlides.includes(index) && (
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    sizes="max(100vw, 150vh)"
+                    loading="eager"
+                    fetchPriority={index === 0 ? "high" : "low"}
+                    onLoad={() => {
+                      loadedSlides.current.add(index);
+                      failedSlides.current.delete(index);
+                    }}
+                    onError={() => {
+                      console.error(`Failed to load slideshow image: ${src}`);
+                      loadedSlides.current.delete(index);
+                      failedSlides.current.add(index);
+                      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                      const nextSlide = (index + 1) % HERO_IMAGES.length;
+                      setPreparedSlides((slides) =>
+                        slides.includes(nextSlide) ? slides : [...slides, nextSlide],
+                      );
+                    }}
+                  />
+                )}
               </div>
             );
           })}
