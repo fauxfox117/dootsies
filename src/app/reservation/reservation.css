@@ -17,11 +17,12 @@
 
 .reservation-hero p.mono {
   color: var(--base-600);
+  z-index: 99;
 }
 
 .reservation-hero h2 {
   width: 65%;
-  margin-top: 4rem;
+  padding-top: 10rem;
 }
 
 .reservation-hero .container p.lg {
