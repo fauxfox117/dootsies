@@ -185,6 +185,9 @@ const Footer = () => {
               <p id="footer-newsletter-status">
                 Newsletter signup coming soon. Emails are not saved yet.
               </p>
+              <p className="footer-general">
+                For general inquiries please contact us through email at <a href="mailto:hello@dootsies.com">hello@dootsies.com</a>
+              </p>
             </div>
           </section>
 

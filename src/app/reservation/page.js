@@ -100,7 +100,10 @@ export default function Reservation() {
             <p className="lg">
               <br />
               For larger parties or special requests, please contact us directly
-              through email at reservations@dootsies.com
+              through email at{" "}
+              <a href="mailto:reservations@dootsies.com">
+                reservations@dootsies.com
+              </a>
             </p>
           </Copy>
 
