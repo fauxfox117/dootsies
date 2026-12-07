@@ -274,7 +274,7 @@ const Footer = () => {
             Dootsie&apos;s / A taste of Italy in West Greenville
           </p>
           <Copy key={`heading-${pathname}`} type="lines" animateOnScroll>
-            <h2>We Look Forward To Your Visit</h2>
+            <h2>Life is short, make the reservation</h2>
           </Copy>
         </div>
 

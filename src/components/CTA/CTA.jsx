@@ -106,10 +106,6 @@ const CTA = () => {
       <div className="container">
         <div className="cta-content">
           <Copy type="lines" animateOnScroll trigger=".cta" start="top 80%">
-            <h6>A table awaits</h6>
-          </Copy>
-
-          <Copy type="lines" animateOnScroll trigger=".cta" start="top 80%">
             <h5>Get your sweet cheeks over here</h5>
           </Copy>
 

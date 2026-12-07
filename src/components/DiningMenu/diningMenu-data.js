@@ -21,7 +21,6 @@ export const diningMenu = [
       {
         name: "Fried Fontina Cheese",
         price: "$18",
-        description: "Add 10g caviar +$30",
       },
       {
         name: "Broadwater Shrimp “Scampi”",

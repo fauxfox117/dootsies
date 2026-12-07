@@ -116,11 +116,6 @@
   border-bottom: 1px solid rgba(73, 82, 64, 0.4);
 }
 
-.menu-category-title .menu-eyebrow {
-  margin-bottom: 0.75rem;
-  color: var(--base-100);
-}
-
 .menu-category-header h2 {
   font-size: clamp(2.75rem, 5.5vw, 6rem);
   color: var(--base-400);

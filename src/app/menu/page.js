@@ -12,13 +12,6 @@ import "./menu.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CATEGORY_TAGLINES = {
-  Apps: "Plates meant to be passed and savoured together",
-  Noodles: "Hand-made, hand-stretched, classically inspired",
-  Sweets: "Sweet treats to end on a high note",
-  "Ice Cream": "Small indulgences to end on a sweet note",
-};
-
 function flattenCategoryItems(category) {
   if (category.items) return category.items;
   if (category.groups) {
@@ -106,7 +99,6 @@ export default function Menu() {
         <div className="container">
           {diningMenu.map((category) => {
             const items = flattenCategoryItems(category);
-            const tagline = CATEGORY_TAGLINES[category.category];
             const categoryId = category.category
               .toLowerCase()
               .replaceAll(" ", "-");
@@ -120,16 +112,10 @@ export default function Menu() {
               >
                 <div className="menu-category-header">
                   <div className="menu-category-title">
-                    <p className="menu-eyebrow">The menu</p>
                     <Copy type="words" animateOnScroll>
                       <h2 id={`${categoryId}-title`}>{category.category}</h2>
                     </Copy>
                   </div>
-                  {tagline && (
-                    <Copy type="lines" animateOnScroll>
-                      <p className="md">{tagline}</p>
-                    </Copy>
-                  )}
                 </div>
 
                 <div className="menu-rows">

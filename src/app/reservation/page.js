@@ -92,13 +92,6 @@ export default function Reservation() {
 
           <Copy type="lines" animateOnScroll={false} delay={1.35}>
             <p className="lg">
-              Reserve your place for an evening of attentive service, thoughtful
-              plates, and an atmosphere made to linger in.
-            </p>
-          </Copy>
-          <Copy type="lines" animateOnScroll={false} delay={1.35}>
-            <p className="lg">
-              <br />
               For larger parties or special requests, please contact us directly
               through email at{" "}
               <a href="mailto:reservations@dootsies.com">

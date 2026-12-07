@@ -62,7 +62,7 @@ function Member({ member }) {
           src={member.image}
           alt={member.name}
           fill
-          sizes="(max-width: 800px) 30vw, 300px"
+          sizes="(max-width: 800px) 50vw, 300px"
         />
       </div>
       <h3>{member.name}</h3>
@@ -97,22 +97,11 @@ export default function About() {
           <Member member={TEAM.joe} />
         </ul>
 
-        <div className="about-team-groups">
-          <div className="about-team-group">
-            <ul>
-              {CHEFS.map((member) => (
-                <Member member={member} key={member.name} />
-              ))}
-            </ul>
-          </div>
-          <div className="about-team-group">
-            <ul>
-              {FRONT_OF_HOUSE.map((member) => (
-                <Member member={member} key={member.name} />
-              ))}
-            </ul>
-          </div>
-        </div>
+        <ul className="about-team-grid">
+          {[...CHEFS, ...FRONT_OF_HOUSE].map((member) => (
+            <Member member={member} key={member.name} />
+          ))}
+        </ul>
       </section>
 
       <CTA />
