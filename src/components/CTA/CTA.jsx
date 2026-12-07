@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import Copy from "@/components/Copy/Copy";
+import { RESTAURANT } from "@/lib/site";
 
 import "./CTA.css";
 
@@ -133,8 +134,9 @@ const CTA = () => {
                 start="top 80%"
                 delay={0.3}
               >
-                <p className="mono">TUES-THURS 4–9</p>
-                <p className="mono">FRI–SUN 4–10</p>
+                {RESTAURANT.hours.map(({ label }) => (
+                  <p className="mono" key={label}>{label}</p>
+                ))}
               </Copy>
             </div>
           </div>

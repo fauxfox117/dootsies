@@ -2,6 +2,7 @@ import { Host_Grotesk, DM_Mono, Special_Elite } from "next/font/google";
 import Script from "next/script";
 
 import ClientLayout from "@/client-layout";
+import { pageMetadata, RESTAURANT, SITE_URL } from "@/lib/site";
 
 import "./globals.css";
 
@@ -23,9 +24,38 @@ const specialElite = Special_Elite({
 });
 
 export const metadata = {
-  title: "Dootsie's | Greenville, SC ",
-  description: "Dootsie's",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: "Dootsie's | Italian Restaurant in Greenville, SC",
+    description:
+      "Dootsie's is an Italian restaurant in West Greenville, SC, serving pasta, appetizers, and sweets.",
+    path: "/",
+    image: "/home/home-1.jpg",
+  }),
+  robots: process.env.SITE_ENV === "staging"
+    ? { index: false, follow: true }
+    : { index: true, follow: true },
   icons: { icon: "/favicon.png" },
+};
+
+const restaurantSchema = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: RESTAURANT.name,
+  url: SITE_URL,
+  telephone: RESTAURANT.telephone,
+  servesCuisine: "Italian",
+  address: {
+    "@type": "PostalAddress",
+    ...RESTAURANT.address,
+  },
+  openingHoursSpecification: RESTAURANT.hours.map(({ days, opens, closes }) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: days.map((day) => `https://schema.org/${day}`),
+    opens,
+    closes,
+  })),
+  hasMenu: `${SITE_URL}/menu`,
 };
 
 export default function RootLayout({ children }) {
@@ -34,6 +64,12 @@ export default function RootLayout({ children }) {
       <body
         className={`${hostGrotesk.variable} ${dmMono.variable} ${specialElite.variable}`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(restaurantSchema).replace(/</g, "\\u003c"),
+          }}
+        />
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-MZGEKKV2ZJ"

@@ -96,7 +96,7 @@ export const diningMenu = [
     category: "Sweets",
     items: [
       {
-        name: "Canoli Fritti",
+        name: "Cannoli Fritti",
         price: "$14",
         description: "Coconut and orange",
       },

@@ -40,6 +40,10 @@ npm run deploy:staging
 Wrangler will print the staging `workers.dev` URL. The staging configuration
 does not use the live domain; `npm run deploy` still targets production. Staging
 is publicly accessible and shares the Cloudflare account's usage limits.
+The staging build sets `SITE_ENV=staging` so its pages include a `noindex`
+directive. Use `npm run deploy:staging` rather than deploying a production build
+to staging. The directive is not access control; protect staging separately
+if it must be private.
 Keep `wrangler.staging.jsonc` in sync with changes to the production config,
 and use separate staging resources if bindings are added.
 

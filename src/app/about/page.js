@@ -2,8 +2,16 @@ import Image from "next/image";
 
 import Marquee from "@/components/Marquee/Marquee";
 import CTA from "@/components/CTA/CTA";
+import { pageMetadata } from "@/lib/site";
 
 import "./about.css";
+
+export const metadata = pageMetadata({
+  title: "Our Team | Dootsie's Greenville",
+  description: "Meet the chefs and team behind Dootsie's in West Greenville, SC.",
+  path: "/about",
+  image: "/about/about-3.jpg",
+});
 
 const TEAM = {
   joe: {

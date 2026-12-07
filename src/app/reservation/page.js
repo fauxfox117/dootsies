@@ -118,7 +118,9 @@ export default function Reservation() {
           </div>
 
           <Copy type="lines" animateOnScroll={false} delay={1.65}>
-            <p className="mono"> &quot;864-329-4762&quot; </p>
+            <a href="tel:864-329-4762">
+              <p className="mono"> &quot;864-329-4762&quot; </p>
+            </a>
           </Copy>
         </div>
       </section>

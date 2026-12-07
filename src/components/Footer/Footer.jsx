@@ -10,6 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "@/components/Button/Button";
 import Copy from "@/components/Copy/Copy";
 import { useViewTransition } from "@/hooks/useViewTransition";
+import { RESTAURANT } from "@/lib/site";
 
 import "./Footer.css";
 
@@ -38,7 +39,7 @@ const SOCIAL_LINKS = [
     href: "https://www.instagram.com/dootsies.gvl",
     icon: "/Instagram%20Icon.png",
   },
-  { label: "Facebook", href: "", icon: "/Facebook%20Icon.png" },
+  // { label: "Facebook", href: "", icon: "/Facebook%20Icon.png" },
 ];
 
 const Footer = () => {
@@ -186,7 +187,8 @@ const Footer = () => {
                 Newsletter signup coming soon. Emails are not saved yet.
               </p>
               <p className="footer-general">
-                For general inquiries please contact us through email at <a href="mailto:hello@dootsies.com">hello@dootsies.com</a>
+                For general inquiries please contact us through email at{" "}
+                <a href="mailto:hello@dootsies.com">hello@dootsies.com</a>
               </p>
             </div>
           </section>
@@ -215,29 +217,55 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-            <div className="footer-socials" aria-label="Social media">
-              {SOCIAL_LINKS.map(({ label, href, icon }) =>
-                href ? (
-                  <a
-                    key={label}
-                    className="footer-social-icon"
-                    href={href}
-                    aria-label={label}
-                  >
-                    <Image src={icon} alt="" width={32} height={32} />
-                  </a>
-                ) : (
-                  <button
-                    key={label}
-                    className="footer-social-icon"
-                    type="button"
-                    aria-label={`${label} link coming soon`}
-                    title={`${label} link coming soon`}
-                  >
-                    <Image src={icon} alt="" width={32} height={32} />
-                  </button>
-                ),
-              )}
+            <div className="footer-socials">
+              <div className="footer-social-icons">
+                {SOCIAL_LINKS.map(({ label, href, icon }) =>
+                  href ? (
+                    <a
+                      key={label}
+                      className="footer-social-icon"
+                      href={href}
+                      aria-label={label}
+                    >
+                      <Image src={icon} alt="" width={32} height={32} />
+                    </a>
+                  ) : (
+                    <button
+                      key={label}
+                      className="footer-social-icon"
+                      type="button"
+                      aria-label={`${label} link coming soon`}
+                      title={`${label} link coming soon`}
+                    >
+                      <Image src={icon} alt="" width={32} height={32} />
+                    </button>
+                  ),
+                )}
+              </div>
+              <div className="footer-contact">
+                <section
+                  className="footer-visit"
+                  aria-labelledby="footer-visit-title"
+                >
+                  <h3 id="footer-visit-title">Visit us</h3>
+                  <address>
+                    {RESTAURANT.address.streetAddress}
+                    <br />
+                    {RESTAURANT.address.addressLocality},{" "}
+                    {RESTAURANT.address.addressRegion}{" "}
+                    {RESTAURANT.address.postalCode}
+                  </address>
+                </section>
+                <section
+                  className="footer-hours"
+                  aria-labelledby="footer-hours-title"
+                >
+                  <h3 id="footer-hours-title">Hours</h3>
+                  {RESTAURANT.hours.map(({ label }) => (
+                    <p key={label}>{label}</p>
+                  ))}
+                </section>
+              </div>
             </div>
           </nav>
         </div>

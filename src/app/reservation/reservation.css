@@ -1,7 +1,7 @@
 .reservation-hero {
   position: relative;
   width: 100%;
-  height: 100svh;
+  min-height: 100svh;
   background-color: var(--base-500);
 }
 
@@ -10,6 +10,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  height: auto;
+  min-height: 100svh;
   gap: 2.5rem;
   text-align: center;
   color: var(--base-400);
@@ -17,7 +19,6 @@
 
 .reservation-hero p.mono {
   color: var(--base-600);
-  z-index: 99;
 }
 
 .reservation-hero h2 {
