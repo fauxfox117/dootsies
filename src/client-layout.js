@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { ReactLenis } from "lenis/react";
 import { ViewTransitions } from "next-view-transitions";
 
-// import Nav from "@/components/Nav/Nav";
 import NavBar from "@/components/NavBar/NavBar";
 import Footer from "@/components/Footer/Footer";
 

@@ -1,73 +1,113 @@
 # Dootsie's
 
-A modern restaurant website built with Next.js, featuring smooth animations, a custom preloader, and interactive navigation.
+Official website for Dootsie's, an Italian restaurant in Greenville, South Carolina.
 
-## Tech Stack
+## Overview
 
-- **Framework:** Next.js (App Router)
-- **Animations:** GSAP + ScrollTrigger
-- **Smooth Scroll:** Lenis
-- **Styling:** CSS Modules
+The site is built with Next.js App Router and includes:
 
-## Getting Started
+- Home, About, Menu, and Reservation pages
+- Animated page transitions and navigation
+- GSAP animations and Lenis smooth scrolling
+- Responsive image and layout presentation
+- Restaurant metadata, structured data, robots directives, and sitemap
+- Google Analytics integration
+- Cloudflare Workers deployment through OpenNext
 
-First, run the development server:
+## Tech stack
+
+- Next.js 16
+- React 19
+- GSAP and `@gsap/react`
+- Lenis
+- `next-view-transitions`
+- CSS
+- OpenNext for Cloudflare
+- Wrangler
+
+## Local development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Before committing changes, run:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Cloudflare staging
+## Project structure
 
-To deploy the currently checked-out branch to the separate staging Worker:
+```text
+src/
+├── app/              # App Router pages, layout, sitemap, and metadata
+├── components/       # Shared navigation, preloader, footer, and page sections
+├── hooks/            # Custom React hooks
+└── lib/              # Shared restaurant and site metadata
+public/
+├── assets/           # Shared images
+├── about/            # About page imagery
+├── chefs/            # Chef portraits
+├── dining-menu/      # Dining menu imagery
+├── home/             # Home page imagery
+└── cta/              # Call-to-action imagery
+```
+
+## Routes
+
+- `/` - Home
+- `/about` - About Dootsie's
+- `/menu` - Dining menu
+- `/reservation` - Reservations
+
+The sitemap is generated in `src/app/sitemap.js`. The canonical site URL and restaurant details are centralized in `src/lib/site.js`.
+
+## Available scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local Next.js development server |
+| `npm run build` | Create a production Next.js build |
+| `npm start` | Start the production Next.js server |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Build and preview the Cloudflare deployment locally |
+| `npm run deploy` | Build and deploy the production Cloudflare Worker |
+| `npm run deploy:staging` | Build and deploy the staging Cloudflare Worker |
+| `npm run upload` | Build and upload the Cloudflare deployment |
+| `npm run cf-typegen` | Generate Cloudflare environment types |
+
+## Cloudflare deployment
+
+Production configuration is in `wrangler.jsonc`. Staging configuration is in `wrangler.staging.jsonc`.
+
+Deploy production:
+
+```bash
+npm run deploy
+```
+
+Deploy the currently checked-out branch to staging:
 
 ```bash
 npm run deploy:staging
 ```
 
-Wrangler will print the staging `workers.dev` URL. The staging configuration
-does not use the live domain; `npm run deploy` still targets production. Staging
-is publicly accessible and shares the Cloudflare account's usage limits.
-The staging build sets `SITE_ENV=staging` so its pages include a `noindex`
-directive. Use `npm run deploy:staging` rather than deploying a production build
-to staging. The directive is not access control; protect staging separately
-if it must be private.
-Keep `wrangler.staging.jsonc` in sync with changes to the production config,
-and use separate staging resources if bindings are added.
+The staging build sets `SITE_ENV=staging`, which adds a `noindex` directive to search-engine robots metadata. Wrangler prints the staging `workers.dev` URL after deployment.
 
-## Learn More
+Staging is publicly accessible and shares the Cloudflare account's usage limits. It is not access control. If staging must be private, protect it separately. Keep `wrangler.staging.jsonc` in sync with production configuration and add separate staging resources if Worker bindings are introduced.
 
-To learn more about Next.js, take a look at the following resources:
+## Netlify configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-src/
-├── app/              # Pages (Home, About, Menu, Reservation)
-├── components/       # Reusable UI components
-│   ├── Nav/          # Navigation with animated overlay menu
-│   ├── Preloader/    # Entrance preloader animation
-│   ├── Footer/       # Footer with postcard hover effect
-│   └── ...
-├── hooks/            # Custom React hooks
-public/               # Static assets (images, logo)
+`netlify.toml` contains a Netlify Next.js build configuration for the `.next` output. The repository's primary deployment scripts target Cloudflare OpenNext.
