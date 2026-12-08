@@ -9,7 +9,10 @@ import "./NavBar.css";
 const LINKS = [
   { label: "menu", href: "/menu" },
   { label: "reservations", href: "/reservation" },
-  { label: "gift cards", href: "#" },
+  {
+    label: "gift cards",
+    href: "https://order.toasttab.com/egiftcards/dootsies-1233-pendleton-street",
+  },
 ];
 
 const ABOUT_LINK = { label: "about", href: "/about" };
