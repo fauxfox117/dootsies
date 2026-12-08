@@ -33,9 +33,9 @@ export const diningMenu = [
         description: "Gnocco fritto and bomba agrodolce",
       },
       {
-        name: "Vitella Tonnato",
+        name: "Vitello Tonnato Fritto",
         price: "$22",
-        description: "Crispy sweetbreads, tonnato sauce, and capers",
+        description: "Crispy veal sweetbreads, tonnato sauce, and capers",
       },
       {
         name: "Mimi’s Meatballs",
