@@ -166,26 +166,9 @@ const Footer = () => {
               trigger=".footer-heading"
               animateOnScroll
             >
-              <h3 id="footer-newsletter-title">Newsletter</h3>
+              <h3 id="footer-newsletter-title">General Inquiries</h3>
             </Copy>
             <div className="footer-newsletter">
-              <label htmlFor="footer-newsletter-email">Email address</label>
-              <div className="footer-newsletter-fields">
-                <input
-                  id="footer-newsletter-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  aria-describedby="footer-newsletter-status"
-                />
-                <button type="button" disabled>
-                  Subscribe
-                </button>
-              </div>
-              <p id="footer-newsletter-status">
-                Newsletter signup coming soon. Emails are not saved yet.
-              </p>
               <p className="footer-general">
                 For general inquiries please contact us through email at{" "}
                 <a href="mailto:hello@dootsies.com">hello@dootsies.com</a>
