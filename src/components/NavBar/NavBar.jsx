@@ -60,7 +60,7 @@ function NavBar() {
         onClick={(event) => handleClick(event, "/")}
       >
         <Image
-          src="/Dootsies.png"
+          src="/dootsies-logo.png"
           alt="Dootsie's"
           width={2733}
           height={1108}

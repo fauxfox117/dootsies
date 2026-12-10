@@ -44,11 +44,6 @@ const TEAM = {
     // bio: "Brief bio about Angelika Wroolie",
     image: "/assets/gel.jpg",
   },
-  adam: {
-    name: "Adam Reitz",
-    // bio: "Brief bio about Adam Reitz",
-    image: "/assets/adam.jpg",
-  },
 };
 
 const CHEFS = [TEAM.colin, TEAM.rob, TEAM.tony];

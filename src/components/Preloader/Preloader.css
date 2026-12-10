@@ -84,8 +84,8 @@
 .preloader-logo {
   width: var(--brand-logo-width);
   aspect-ratio: 2733 / 1108;
-  -webkit-mask: url("/Dootsies.png") center / contain no-repeat;
-  mask: url("/Dootsies.png") center / contain no-repeat;
+  -webkit-mask: url("/dootsies-logo.png") center / contain no-repeat;
+  mask: url("/dootsies-logo.png") center / contain no-repeat;
 }
 
 .preloader-logo-base {

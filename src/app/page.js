@@ -141,7 +141,7 @@ export default function Home() {
         <div className="container">
           <div className="hero-logo-wrap">
             <Image
-              src="/Dootsies.png"
+              src="/dootsies-logo.png"
               alt="Dootsie's"
               className="hero-logo"
               width={2733}
