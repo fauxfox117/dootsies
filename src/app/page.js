@@ -20,7 +20,7 @@ const HERO_PRELOAD_DELAY_MS = 2500;
 
 const COUNTDOWN_ENABLED = true;
 // Noon in Greenville, SC (Eastern Standard Time) on December 16, 2026.
-const LAUNCH_TIME = Date.parse("2026-12-16T12:00:00-05:00");
+const LAUNCH_TIME = Date.parse("2026-12-16T14:00:00-05:00");
 
 function formatCountdown(remainingMs) {
   const totalSeconds = Math.ceil(remainingMs / 1000);
@@ -65,8 +65,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timeoutId = window.setTimeout(() => {
       const nextSlide = (activeSlide + 1) % HERO_IMAGES.length;
@@ -134,10 +133,16 @@ export default function Home() {
                         console.error(`Failed to load slideshow image: ${src}`);
                         loadedSlides.current.delete(index);
                         failedSlides.current.add(index);
-                        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                        if (
+                          window.matchMedia("(prefers-reduced-motion: reduce)")
+                            .matches
+                        )
+                          return;
                         const nextSlide = (index + 1) % HERO_IMAGES.length;
                         setPreparedSlides((slides) =>
-                          slides.includes(nextSlide) ? slides : [...slides, nextSlide],
+                          slides.includes(nextSlide)
+                            ? slides
+                            : [...slides, nextSlide],
                         );
                       }}
                     />
