@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 
 import Preloader from "@/components/Preloader/Preloader";
 import Copy from "@/components/Copy/Copy";
@@ -10,10 +10,10 @@ import NavBar from "@/components/NavBar/NavBar";
 import "./home.css";
 
 const HERO_IMAGES = [
-  "/home/home-1.jpg",
-  "/home/home-2.jpg",
-  "/home/home-3.jpg",
-  "/home/home-5.jpg",
+  { src: "/home/home-1.jpg", portrait: "/home/home-1-portrait.webp" },
+  { src: "/home/home-2.jpg", portrait: "/home/home-2-portrait.webp" },
+  { src: "/home/home-3.jpg", portrait: "/home/home-3-portrait.webp" },
+  { src: "/home/home-5.jpg", portrait: "/home/home-5-portrait.webp" },
 ];
 const HERO_SLIDE_INTERVAL_MS = 5000;
 const HERO_PRELOAD_DELAY_MS = 2500;
@@ -99,39 +99,49 @@ export default function Home() {
 
       <section className="hero">
         <div className="hero-img">
-          {HERO_IMAGES.map((src, index) => {
+          {HERO_IMAGES.map(({ src, portrait }, index) => {
             const state =
               index === activeSlide
                 ? "is-active"
                 : index === previousSlide
                   ? "is-previous"
                   : "is-waiting";
+            const { props: imageProps } = getImageProps({
+              src,
+              alt: "",
+              fill: true,
+              sizes: "max(100vw, 150vh)",
+              loading: "eager",
+              fetchPriority: index === 0 ? "high" : "low",
+            });
 
             return (
               <div key={src} className={`hero-slide ${state}`}>
                 {preparedSlides.includes(index) && (
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    sizes="max(100vw, 150vh)"
-                    loading="eager"
-                    fetchPriority={index === 0 ? "high" : "low"}
-                    onLoad={() => {
-                      loadedSlides.current.add(index);
-                      failedSlides.current.delete(index);
-                    }}
-                    onError={() => {
-                      console.error(`Failed to load slideshow image: ${src}`);
-                      loadedSlides.current.delete(index);
-                      failedSlides.current.add(index);
-                      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-                      const nextSlide = (index + 1) % HERO_IMAGES.length;
-                      setPreparedSlides((slides) =>
-                        slides.includes(nextSlide) ? slides : [...slides, nextSlide],
-                      );
-                    }}
-                  />
+                  <picture>
+                    <source
+                      media="(max-width: 768px) and (max-aspect-ratio: 9/16)"
+                      type="image/webp"
+                      srcSet={portrait}
+                    />
+                    <img
+                      {...imageProps}
+                      onLoad={() => {
+                        loadedSlides.current.add(index);
+                        failedSlides.current.delete(index);
+                      }}
+                      onError={() => {
+                        console.error(`Failed to load slideshow image: ${src}`);
+                        loadedSlides.current.delete(index);
+                        failedSlides.current.add(index);
+                        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                        const nextSlide = (index + 1) % HERO_IMAGES.length;
+                        setPreparedSlides((slides) =>
+                          slides.includes(nextSlide) ? slides : [...slides, nextSlide],
+                        );
+                      }}
+                    />
+                  </picture>
                 )}
               </div>
             );

@@ -275,7 +275,7 @@ const Footer = () => {
               src={card.image}
               alt=""
               fill
-              sizes="(max-width: 1000px) 360px, 40vw"
+              sizes="(max-width: 1550px) 40vw, 620px"
             />
           </div>
         ))}
