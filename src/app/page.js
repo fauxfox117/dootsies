@@ -19,8 +19,8 @@ const HERO_SLIDE_INTERVAL_MS = 5000;
 const HERO_PRELOAD_DELAY_MS = 2500;
 
 const COUNTDOWN_ENABLED = true;
-// Noon in Greenville, SC (Eastern Standard Time) on December 16, 2026.
-const LAUNCH_TIME = Date.parse("2026-12-16T14:00:00-05:00");
+// 4 PM in Greenville, SC (Eastern Standard Time) on December 16, 2026.
+const LAUNCH_TIME = Date.parse("2026-12-16T16:00:00-05:00");
 
 function formatCountdown(remainingMs) {
   const totalSeconds = Math.ceil(remainingMs / 1000);
